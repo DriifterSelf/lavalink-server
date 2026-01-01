@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: lavalink-server
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: PORT
+        value: 2333
+      - key: LAVALINK_PASSWORD
+        generateValue: true
+    healthCheckPath: /version
